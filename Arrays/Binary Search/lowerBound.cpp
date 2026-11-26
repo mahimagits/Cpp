@@ -2,29 +2,26 @@
 #include <vector>
 using namespace std;
 
-int lowerBound(vector<int> &nums, int target){
-    int ans;
-    int mini = nums.size();
-    int low = 0;
-    int high = nums.size() - 1;
-    while(low <= high){
-        int mid = low + (high - low) / 2;
-        if(nums[mid] >= target){
+int lowerBound(vector<int> &nums, int x){
+    int ans = nums.size();
+    int start = 0;
+    int end = nums.size() - 1;
+    int mid = start + (end - start)/2;
+    while(start <= end){
+        if(nums[mid] >= x){
             ans = mid;
-            mini = min(mini, ans);
-            high = mid - 1;
-        } else {
-            low = mid + 1;
-        }
+            end = mid - 1;
+        } else start = mid + 1;
+        mid = start + (end - start)/2;
     }
-    
-    return mini;
+    return ans;
 }
 
 int main(){
-    vector<int> nums = {3, 4, 6, 8, 9, 9, 9};
-
-    cout << lowerBound(nums, 3);
+    vector<int> nums = {3, 5, 8, 15, 19};
+    cout << lowerBound(nums, 20) << endl;
+    auto lb =  lower_bound(nums.begin(), nums.end(), 20) - nums.begin(); 
+    cout << lb << endl;
 
     return 0;
 }
