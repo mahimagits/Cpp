@@ -1,49 +1,30 @@
 #include <iostream>
+#include <vector>
 using namespace std;
 
-int getPivot(int arr[], int size){
+int searchRotatedSortedArray(vector<int> &arr, int x){
     int start = 0;
-    int end = size - 1;
-    int mid = start + (end - start)/2;
-    while(start < end){
-        if(arr[mid] >= arr[0]){
-            start = mid + 1;
-        } else {
-            end = mid;
+    int end = arr.size() - 1;
+    while(start <= end){
+        int mid = start + (end - start)/2;
+        if(arr[mid] == x) return mid;
+        //left sorted
+        if(arr[start] <= arr[mid]){
+            if(arr[start] <= x && x <= arr[mid]) end = mid - 1;
+            else start = mid + 1;
         }
-        mid = start + (end - start)/2;
+        //right sorted
+        else {
+            if(arr[mid] <= x && x <= arr[end]) start = mid + 1;
+            else end = mid - 1;
+        }
     }
-    return start;
+    return -1;
 }
 
-int binarySearch(int arr[], int start, int end, int key){
-        int s = start;
-        int e = end;
-        int mid = s + (e - s)/2;
-        while(s <= e){
-            if(key == arr[mid]){
-                return mid;
-            } else if(key < arr[mid]){
-                e = mid - 1;
-            } else {
-                s = mid + 1;
-            }
-            mid = s + (e - s)/2;
-        }
-        return -1;
-    }
-    
-
-
 int main(){
-    int arr[5] = {7, 9, 1, 2, 3};
-    int pivot = getPivot(arr, 5);
-    int key = 1;
-    if(key >= arr[pivot] && key <= arr[4]){
-        cout << "Key is present at index: " << binarySearch(arr, pivot, 4, key) << endl;
-    } else {
-        cout << "Key is present at index: " << binarySearch(arr, 0, (pivot - 1), key) << endl;
-    }
+    vector<int> nums = {7, 8, 9, 1, 2, 3, 4, 5, 6};
+    cout << searchRotatedSortedArray(nums, 1);
 
     return 0;
 }
