@@ -1,49 +1,20 @@
 #include <iostream>
 using namespace std;
 
-long long int binarySearch(int num) {
-    int start = 0;
-    int end = num;
-    long long int mid = start + (end - start)/2;
-    int ans = 0;
-    while(start <= end){
-        long long int square = mid * mid;
-        if (square == num){
-            ans = mid;
-            return ans;
-        } else if (square > num){
-            end = mid - 1;
-        } else {
-            ans = mid;
-            start = mid + 1;
-        }
-        mid = start + (end - start)/2;
-    }
-    return ans;
-}
-
-int squareRootInt(int n){
-    return binarySearch(n);
-}
-
-double morePrecision(int n, int precision, int tempSol){
-    double ans = tempSol;
-    double factor = 1;
-
-    for(int i = 0; i < precision; i++){
-        factor = factor/10;
-        for(double j = ans; (j*j) < n; j = j + factor){
-            ans = j;
-        }
+int sqrt(int n){
+    int low = 1, high = n, ans = 1;
+    while(low <= high){
+        long long mid = low + (high - low)/2;
+        long long val = mid*mid;
+        if(val <= n){
+            ans = val;
+            low = mid + 1;
+        } else high = mid - 1;
     }
     return ans;
 }
 
 int main(){
-    int n = 37;
-    int tempSol = squareRootInt(n);
-
-    cout << morePrecision(n, 3, tempSol);
-
+    cout << sqrt(28);
     return 0;
 }
