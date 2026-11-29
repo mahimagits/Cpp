@@ -18,16 +18,21 @@ void bfs(Node* root){
     if(root == NULL) return;
     queue<Node*> q;
     q.push(root);
-    while(!q.empty()){
-        int size = q.size();
-        for(int i = 0; i < size; i++){
-            Node* node = q.front();
-            q.pop();
-            cout << node -> data << " ";
-            if(node -> left != NULL) q.push(node -> left);
-            if(node -> right != NULL) q.push(node -> right);
+    q.push(NULL);
+    while(q.size() > 0){
+        Node* curr = q.front();
+        q.pop();
+
+        if(curr == NULL){
+            if(!q.empty()){
+                cout << endl;
+                q.push(NULL);
+                continue;
+            } else break;
         }
-        cout << endl;
+        cout << curr -> data << " ";
+        if(curr -> left != NULL) q.push(curr -> left);
+        if(curr -> right != NULL) q.push(curr -> right);
     }
 }
 
@@ -35,6 +40,7 @@ int main(){
     Node* root = new Node(1);
     root -> left = new Node(2);
     root -> right = new Node(3);
+    root -> left -> left = new Node(4);
     root -> left -> right = new Node(5);
     bfs(root);
 
