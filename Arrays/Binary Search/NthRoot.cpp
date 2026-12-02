@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cmath>
 using namespace std;
 
 int func(int mid, int n, int m){
@@ -26,7 +27,8 @@ int NthRoot(int n, int m){
 int main(){
     int n = 3;
     int m = 27;
-    cout << NthRoot(n, m);
+
+    cout << NthRoot(n, m) << endl;
 
     return 0;
 }
